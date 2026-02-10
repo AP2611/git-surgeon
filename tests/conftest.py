@@ -14,8 +14,20 @@ def temp_git_repo(tmp_path: Path) -> Path:
     This fixture performs only standard git initialization and commits.
     """
 
-    repo_path = tmp_path / "repo"
-    repo_path.mkdir()
+    # In the Cursor sandbox, writes are only guaranteed inside the workspace
+    # directory. Using ``tmp_path`` (which typically points to a system temp
+    # directory) can cause permission errors when Git tries to write
+    # configuration files. To keep tests reliable, create repositories under
+    # the project root instead.
+
+    project_root = Path(__file__).resolve().parent.parent
+    repos_root = project_root / ".tmp_repos"
+    repos_root.mkdir(exist_ok=True)
+
+    # Use the pytest-provided tmp_path only for a unique name suffix so that
+    # parallel tests do not collide.
+    repo_path = repos_root / tmp_path.name
+    repo_path.mkdir(exist_ok=True)
 
     subprocess.run(["git", "init"], cwd=repo_path, check=True)
     subprocess.run(

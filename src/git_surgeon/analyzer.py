@@ -50,7 +50,7 @@ def analyze_repository(
     *,
     stale_days: int = 60,
     additional_protected: Sequence[str] | None = None,
-) => AnalysisResult:
+) -> AnalysisResult:
     """
     Analyze the Git repository containing ``start_path``.
 

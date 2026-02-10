@@ -2,6 +2,7 @@
 name: git-surgeon CLI architecture
 overview: Design a production-quality, read-only CLI tool for analyzing Git repositories with safety-first principles, clear architecture, and comprehensive documentation.
 todos: []
+isProject: false
 ---
 
 # git-surgeon Architecture and Implementation Plan
@@ -67,6 +68,8 @@ graph TD
     style E fill:#f3e5f5
     style G fill:#ffebee
 ```
+
+
 
 ## Module Design
 
@@ -400,3 +403,4 @@ Clear, actionable error messages:
 - `0`: Success
 - `1`: General error (Git not found, analysis failed)
 - `2`: Not a Git repository
+
